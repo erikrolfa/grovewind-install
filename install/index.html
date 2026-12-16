@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroveWind installer</title>
+<!-- ESP Web Tools, pinned (released 2026-11-12). Install + "Logs & Console" in one dialog. -->
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg:#f5f7f9; --surface:#ffffff; --sunk:#ebeff3; --line:#d3dae2;
+  --fg:#17212b; --muted:#566473; --accent:#0b5c8a; --accent-soft:#dcebf4;
+  --ok:#1f7a4d; --ok-soft:#dcf0e5; --warn:#8a5a00; --warn-soft:#f6ead0; --bad:#a3312b;
+  --display:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#10161c; --surface:#18212a; --sunk:#1f2a35; --line:#30404f;
+  --fg:#e4eaf0; --muted:#98a7b6; --accent:#6bb8e6; --accent-soft:#173447;
+  --ok:#62c594; --ok-soft:#16352a; --warn:#e2b453; --warn-soft:#3a2e12; --bad:#ec8a83; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg:#10161c; --surface:#18212a; --sunk:#1f2a35; --line:#30404f;
+  --fg:#e4eaf0; --muted:#98a7b6; --accent:#6bb8e6; --accent-soft:#173447;
+  --ok:#62c594; --ok-soft:#16352a; --warn:#e2b453; --warn-soft:#3a2e12; --bad:#ec8a83; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--body); }
+.top { border-bottom: 1px solid var(--line); }
+.top-in { max-width: 44rem; margin: 0 auto; padding: .6rem 16px; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.top a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+.top a:hover { color: var(--accent); }
+main { max-width: 44rem; margin: 0 auto; padding: 1.5rem 16px 4rem; display: flex; flex-direction: column; gap: 1rem; }
+h1 { font-family: var(--display); font-size: 2.1rem; line-height: 1.1; margin: .2rem 0 .3rem; }
+h2 { font-family: var(--display); font-size: 1.3rem; margin: 0 0 .7rem; }
+p { margin: 0; }
+b { font-weight: 600; }
+.eyebrow { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: block; }
+.sub { color: var(--muted); }
+.ver { font-family: var(--mono); font-size: .8rem; background: var(--accent-soft); color: var(--accent); padding: .1rem .45rem; border-radius: 5px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem; }
+.hint { display: flex; gap: .8rem; align-items: center; justify-content: space-between; flex-wrap: wrap;
+        border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; padding: .75rem 1rem; }
+.btn { display: inline-flex; align-items: center; gap: .4rem; font: 600 .92rem var(--body); text-decoration: none; border-radius: 8px;
+       padding: .4rem .85rem; border: 1px solid var(--line); background: var(--surface); color: var(--fg); white-space: nowrap; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.install { text-align: center; padding: 2rem 1rem; display: flex; flex-direction: column; align-items: center; gap: .7rem; }
+.install small { color: var(--muted); }
+esp-web-install-button button[slot="activate"] { font: 600 1.15rem var(--body); padding: .85rem 2rem; border-radius: 10px; border: 0;
+  background: var(--accent); color: var(--surface); cursor: pointer; box-shadow: 0 10px 24px -14px var(--accent); }
+esp-web-install-button button[slot="activate"]:hover { filter: brightness(1.08); }
+esp-web-install-button button[slot="activate"]:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.warn { color: var(--bad); font-weight: 500; }
+ol.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; counter-reset: s; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: auto 1fr; gap: .75rem; align-items: start; }
+ol.steps li::before { content: counter(s); width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center;
+  font: 600 .8rem var(--mono); background: var(--accent-soft); color: var(--accent); margin-top: .1rem; }
+ol.steps li.key { background: var(--warn-soft); border-radius: 8px; padding: .55rem .6rem; margin: 0 -.6rem; }
+ol.steps li.key::before { background: var(--warn); color: var(--surface); }
+.help { border-left: 3px solid var(--line); padding: .2rem 0 .2rem 1rem; color: var(--muted); }
+.help b { color: var(--fg); }
+@media (max-width: 30rem) { h1 { font-size: 1.7rem; } .card { padding: 1rem; } }
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <a href="../">&larr; GroveWind</a>
+  <a href="../setup/">Setup guide</a>
+</div></div>
+<main>
+  <header>
+    <span class="eyebrow">GroveWind &middot; installer</span>
+    <h1>Install the program</h1>
+    <p class="sub">Puts GroveWind on the board. Use Chrome on a Mac. Firmware <span class="ver" id="ver">…</span></p>
+  </header>
+
+  <div class="hint">
+    <span><b>First time?</b> The setup guide covers the parts, wiring and the USB driver.</span>
+    <a class="btn" href="../setup/">Open the setup guide</a>
+  </div>
+
+  <div class="card install">
+    <esp-web-install-button manifest="manifest.json">
+      <button slot="activate">Install GroveWind</button>
+      <span slot="unsupported" class="warn">This browser cannot talk to the board. Open this page in Google Chrome on the Mac.</span>
+      <span slot="not-allowed" class="warn">This page must be opened from its https address (or localhost), not as a file.</span>
+    </esp-web-install-button>
+    <small>Plug the board in first. Takes about 1 minute.</small>
+  </div>
+
+  <section class="card">
+    <h2>Steps</h2>
+    <ol class="steps">
+      <li><span>Plug the board into the Mac with the USB-C cable.</span></li>
+      <li><span>Click <b>Install GroveWind</b>. A list of ports opens. Pick the one named <b>USB Single Serial</b> (or one with <b>wchusbserial</b> in its name) and click <b>Connect</b>. No port in the list? See step 3 of the <a href="../setup/#the-driver-only-if-no-port-shows-up">guide</a> (the driver).</span></li>
+      <li><span>Click <b>Install GroveWind</b> again in the window that opens.</span></li>
+      <li class="key"><span><b>Before shipping, tick "Erase device".</b> It wipes the saved Wi-Fi, so the display asks for the family's Wi-Fi when it arrives in Miami. When it is only for testing at home, leave it unticked.</span></li>
+      <li><span>Click <b>Next</b>, then <b>Install</b>. Wait about 1 minute until it says the installation is done. Do not unplug the board while it works.</span></li>
+    </ol>
+  </section>
+
+  <p class="help"><b>Something wrong?</b> Close the window, unplug the board, plug it back in and start again. If it still fails, send Erik a screenshot of this page.</p>
+</main>
+<script>
+  fetch("manifest.json").then(r => r.json()).then(m => {
+    document.getElementById("ver").textContent = m.version;
+  }).catch(() => { document.getElementById("ver").textContent = "(manifest did not load)"; });
+</script>
+</body>
+</html>

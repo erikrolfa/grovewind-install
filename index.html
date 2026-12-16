@@ -1,62 +1,102 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GroveWind Installer</title>
-<!-- ESP Web Tools, pinned (released 2026-11-12). Install + "Logs & Console" in one dialog. -->
-<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<title>GroveWind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-  :root { --ink: #1b2530; --muted: #5a6570; --line: #d8dde2; --accent: #1f5fa8; --warn: #b3261e; --bg: #ffffff; --card: #f5f7f9; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --ink: #e8edf2; --muted: #a9b4bf; --line: #33404c; --accent: #7fb2ee; --warn: #ff8a80; --bg: #12181e; --card: #1b232b; }
-  }
-  :root[data-theme="dark"] { --ink: #e8edf2; --muted: #a9b4bf; --line: #33404c; --accent: #7fb2ee; --warn: #ff8a80; --bg: #12181e; --card: #1b232b; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; }
-  main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
-  h1 { font-size: 28px; margin: 0 0 4px; }
-  .sub { color: var(--muted); margin: 0 0 24px; }
-  ol { padding-left: 22px; }
-  li { margin: 0 0 12px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 20px 0; }
-  .install { text-align: center; padding: 24px 16px; }
-  .warn { color: var(--warn); }
-  code, .ver { font-family: ui-monospace, Menlo, monospace; font-size: 15px; }
-  esp-web-install-button button[slot="activate"] { font-size: 19px; padding: 12px 28px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
-  h2 { font-size: 20px; margin: 28px 0 8px; }
-</style>
-</head>
-<body>
-<main>
-  <h1>GroveWind installer</h1>
-  <p class="sub">Puts the GroveWind program on the board. Use Chrome on the Mac. Firmware <span class="ver" id="ver">…</span></p>
-  <p class="card"><b>First time?</b> Read the <a href="setup/">setup guide</a> before you start: it covers the parts, wiring and the driver.</p>
+:root {
+  --bg:#f5f7f9; --surface:#ffffff; --sunk:#ebeff3; --line:#d3dae2;
+  --fg:#17212b; --muted:#566473; --accent:#0b5c8a; --accent-soft:#dcebf4;
+  --bezel:#e9ecef; --bezel-edge:#cfd5db;
+  --display:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#10161c; --surface:#18212a; --sunk:#1f2a35; --line:#30404f;
+  --fg:#e4eaf0; --muted:#98a7b6; --accent:#6bb8e6; --accent-soft:#173447;
+  --bezel:#232c35; --bezel-edge:#36434f; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg:#10161c; --surface:#18212a; --sunk:#1f2a35; --line:#30404f;
+  --fg:#e4eaf0; --muted:#98a7b6; --accent:#6bb8e6; --accent-soft:#173447;
+  --bezel:#232c35; --bezel-edge:#36434f; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--body); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 1.25rem 16px 3rem; display: flex; flex-direction: column; gap: 1.1rem; }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+h1 { font-family: var(--display); font-size: 1.9rem; line-height: 1.1; margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+nav.links { display: flex; gap: .5rem; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: .4rem; font: 600 .95rem var(--body); text-decoration: none; border-radius: 8px;
+       padding: .45rem .9rem; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.btn.primary:hover { filter: brightness(1.08); color: var(--surface); }
+.btn:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  <div class="card install">
-    <esp-web-install-button manifest="manifest.json">
-      <button slot="activate">Install GroveWind</button>
-      <span slot="unsupported" class="warn">This browser cannot talk to the board. Open this page in Google Chrome on the Mac.</span>
-      <span slot="not-allowed" class="warn">This page must be opened from its https address (or localhost), not as a file.</span>
-    </esp-web-install-button>
-  </div>
+/* The display: an 800x480 panel in a bezel, as large as the window allows. */
+.device { background: var(--bezel); border: 1px solid var(--bezel-edge); border-radius: 18px; padding: clamp(10px, 2.2vw, 28px);
+          box-shadow: 0 1px 0 rgba(255,255,255,.4) inset, 0 18px 40px -24px rgba(0,0,0,.45); }
+.panel { aspect-ratio: 5 / 3; width: 100%; max-height: calc(100vh - 15rem); margin: 0 auto; background: #f4f2ec; border-radius: 4px; overflow: hidden;
+         display: grid; place-items: center; }
+.panel img { width: 100%; height: 100%; object-fit: contain; display: block; image-rendering: pixelated; transition: opacity .15s ease; }
+@media (prefers-reduced-motion: reduce) { .panel img { transition: none; } }
 
-  <h2>Install</h2>
-  <ol>
-    <li>Plug the board into the Mac with the USB-C cable.</li>
-    <li>Click <b>Install GroveWind</b>. A list of ports opens. Pick the one named <b>USB Single Serial</b> (or one with <b>wchusbserial</b> in its name) and click <b>Connect</b>. No port in the list? See step 3 of the guide (the driver).</li>
-    <li>Click <b>Install GroveWind</b> again in the window that opens.</li>
-    <li><b>Before shipping, tick "Erase device".</b> It wipes the saved Wi-Fi, so the display asks for the family's Wi-Fi when it arrives in Miami. When it is only for testing at home, leave it unticked.</li>
-    <li>Click <b>Next</b>, then <b>Install</b>. Wait about 1 minute until it says the installation is done. Do not unplug the board while it works.</li>
-  </ol>
-
-  <div class="card">
-    <b>Something wrong?</b> Close the window, unplug the board, plug it back in and start again. If it still fails, send Erik a screenshot of this page.
-  </div>
+.switch { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; }
+.switch button { font: 500 .9rem var(--body); color: var(--fg); background: var(--surface); border: 1px solid var(--line);
+                 border-radius: 99px; padding: .35rem .85rem; cursor: pointer; }
+.switch button:hover { border-color: var(--accent); }
+.switch button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.desc { text-align: center; color: var(--muted); margin: 0; min-height: 1.5em; }
+footer { text-align: center; font-size: .82rem; color: var(--muted); }
+footer a { color: inherit; }
+@media (max-width: 30rem) { h1 { font-size: 1.5rem; } .device { border-radius: 12px; } }
+</style></head>
+<body><main class="wrap">
+<header>
+  <div><span class="eyebrow">Wind &amp; tide display</span><h1>GroveWind</h1></div>
+  <nav class="links">
+    <a class="btn" href="setup/">Setup guide</a>
+    <a class="btn" href="preview/">All screens</a>
+    <a class="btn primary" href="install/">Install</a>
+  </nav>
+</header>
+<div class="device"><div class="panel"><img id="shot" src="preview/preview_real.png" alt="The GroveWind screen: Normal day" width="800" height="480"></div></div>
+<div class="switch" role="tablist" aria-label="Screen to show">
+<button type="button" role="tab" data-src="preview/preview_real.png" data-desc="Drawn from real weather captured earlier (test/samples)." aria-selected="true">Normal day</button>
+<button type="button" role="tab" data-src="preview/preview_extreme.png" data-desc="Very strong wind and gusts, to check nothing overflows." aria-selected="false">Extreme weather</button>
+<button type="button" role="tab" data-src="preview/preview_stale.png" data-desc="One source has not updated recently." aria-selected="false">Data a bit old</button>
+<button type="button" role="tab" data-src="preview/preview_offline.png" data-desc="No internet; shows the last saved weather." aria-selected="false">Offline</button>
+<button type="button" role="tab" data-src="preview/preview_setup.png" data-desc="What shows when the display needs a Wi-Fi network." aria-selected="false">Wi-Fi setup</button>
+<button type="button" role="tab" data-src="preview/preview_status.png" data-desc="What the BOOT button shows." aria-selected="false">Status screen</button>
+</div>
+<p class="desc" id="desc">Drawn from real weather captured earlier (test/samples).</p>
+<footer>Drawn from test data by the same code the display runs &middot; built 2026-12-16 00:14 UTC from commit 9d0f1d3</footer>
 </main>
 <script>
-  fetch("manifest.json").then(r => r.json()).then(m => {
-    document.getElementById("ver").textContent = m.version;
-  }).catch(() => { document.getElementById("ver").textContent = "(manifest did not load)"; });
+(function () {
+  var img = document.getElementById("shot"), desc = document.getElementById("desc");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.switch button'));
+  function pick(i) {
+    tabs.forEach(function (t, k) { t.setAttribute("aria-selected", k === i ? "true" : "false"); t.tabIndex = k === i ? 0 : -1; });
+    var t = tabs[i];
+    img.style.opacity = ".35";
+    var next = new Image();
+    next.onload = function () { img.src = t.dataset.src; img.alt = "The GroveWind screen: " + t.textContent; img.style.opacity = "1"; };
+    next.src = t.dataset.src;
+    desc.textContent = t.dataset.desc;
+  }
+  tabs.forEach(function (t, i) { t.addEventListener("click", function () { pick(i); }); });
+  document.addEventListener("keydown", function (e) {
+    var cur = tabs.findIndex(function (t) { return t.getAttribute("aria-selected") === "true"; });
+    if (e.key === "ArrowRight") pick((cur + 1) % tabs.length);
+    else if (e.key === "ArrowLeft") pick((cur - 1 + tabs.length) % tabs.length);
+  });
+  tabs.forEach(function (t, k) { t.tabIndex = k === 0 ? 0 : -1; });
+  tabs.forEach(function (t) { var p = new Image(); p.src = t.dataset.src; });
+})();
 </script>
-</body>
-</html>
+</body></html>
