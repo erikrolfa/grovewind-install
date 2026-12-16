@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroveWind setup guide</title>
+<style>
+  :root { --ink: #1b2530; --muted: #5a6570; --line: #d8dde2; --accent: #1f5fa8; --bg: #ffffff; --card: #f5f7f9; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --ink: #e8edf2; --muted: #a9b4bf; --line: #33404c; --accent: #7fb2ee; --bg: #12181e; --card: #1b232b; }
+  }
+  :root[data-theme="dark"] { --ink: #e8edf2; --muted: #a9b4bf; --line: #33404c; --accent: #7fb2ee; --bg: #12181e; --card: #1b232b; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 24px 16px 48px; }
+  nav { margin: 0 0 20px; font-size: 15px; }
+  a { color: var(--accent); }
+  h1 { font-size: 28px; margin: 0 0 12px; }
+  h2 { font-size: 21px; margin: 32px 0 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 18px; margin: 24px 0 6px; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 0 0 8px; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 15px; background: var(--card); padding: 1px 4px; border-radius: 4px; }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  .table { overflow-x: auto; margin: 12px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--card); }
+  .install { display: inline-block; margin: 4px 0 8px; padding: 10px 20px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+</style></head>
+<body><main>
+<nav><a href="../">&larr; Installer page</a></nav>
+<h1>GroveWind: building and installing it</h1>
+<p>For: whoever builds it, on a Mac with Chrome. You do not need a terminal or any programming tools.
+Time: about 1 hour for soldering and wiring, 10 minutes for installing.
+If anything here does not match what you see, stop and send Erik a photo.</p>
+<p>You need:
+- the ESP32-S3 board (small blue board, two rows of pins, one USB-C port)
+- the Waveshare 7.3" e-Paper HAT (E) and its loose 9-wire cable
+- a USB-C cable that carries data (a charge-only cable shows no port in step 4)
+- a USB wall adapter (any phone charger) for when it is done</p>
+<h2>1. Solder the headers</h2>
+<ol>
+<li>Push the two long pin strips into a breadboard, 7 holes apart, short ends up.</li>
+<li>Lay the board on top so the pins go through its two rows of holes. The printed labels face up.</li>
+<li>Solder every pin on both rows. Each joint should be a small shiny cone, not a ball.</li>
+<li>Check under a light that no two neighbouring pins are joined by solder.</li>
+</ol>
+<h2>2. Wire the screen</h2>
+<p>Wire by the <strong>GPIO numbers printed on the board</strong> (the labels next to each pin), not by
+counting pins. The screen's cable has a colour per wire; its label is on the HAT next to the plug.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Screen wire (HAT label)</th>
+<th>Goes to the board pin printed</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VCC</td>
+<td><strong>3V3</strong></td>
+<td>power; see the 5 V note below</td>
+</tr>
+<tr>
+<td>GND</td>
+<td><strong>GND</strong></td>
+<td>any GND pin</td>
+</tr>
+<tr>
+<td>DIN</td>
+<td><strong>11</strong></td>
+<td>data</td>
+</tr>
+<tr>
+<td>CLK</td>
+<td><strong>12</strong></td>
+<td>clock</td>
+</tr>
+<tr>
+<td>CS</td>
+<td><strong>10</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>DC</td>
+<td><strong>9</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>RST</td>
+<td><strong>8</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>BUSY</td>
+<td><strong>7</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>PWR</td>
+<td><strong>3V3</strong></td>
+<td>must not be left loose; share the 3V3 pin with VCC or use the other 3V3 pin</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>5 V note.</strong> Start with VCC on 3V3. If the first picture is faint or the colours look muddy,
+check the HAT's own printing (and Waveshare's page for this exact HAT). Only if it says VCC
+accepts 5 V, move <strong>only the VCC wire</strong> to the board's <strong>5V</strong> pin. All the other wires stay
+where they are.</p>
+<p>Take one photo of the wiring from above, close enough to read the pin labels, and send it to
+Erik before you plug anything in.</p>
+<h2>3. The driver (only if no port shows up)</h2>
+<p>Skip this step at first. Do step 4. If the list of ports in step 4 is <strong>empty</strong> (or has
+nothing new when you plug the board in), the Mac needs WCH's USB driver for the board's
+CH343 chip:</p>
+<ol>
+<li>Open WCH's official driver page: <a target="_blank" rel="noopener" href="https://www.wch-ic.com/downloads/CH34XSER_MAC_ZIP.html">https://www.wch-ic.com/downloads/CH34XSER_MAC_ZIP.html</a>
+   (file CH34XSER_MAC.ZIP, version 2.1, 2026-08-31; it lists CH343 and macOS 11 and later).</li>
+<li>Click <strong>Download</strong>, open the zip, and follow the installation guide inside it.</li>
+<li>If the Mac asks you to allow the driver in <strong>System Settings &gt; Privacy &amp; Security</strong>, click
+   <strong>Allow</strong>, then restart the Mac.</li>
+<li>Go back to step 4.</li>
+</ol>
+<h2>4. Install the program</h2>
+<ol>
+<li>Plug the board into the Mac with the USB-C cable.</li>
+<li>Open the GroveWind installer page in <strong>Chrome</strong>: Erik sends you the address
+   (it is <code>https://erikrolfa.github.io/grovewind-install/</code>).</li>
+<li>Click <strong>Install GroveWind</strong>. Pick the port named <strong>USB Single Serial</strong> (or one with
+   <strong>wchusbserial</strong> in its name) and click <strong>Connect</strong>.</li>
+<li>Click <strong>Install GroveWind</strong> in the window.</li>
+<li><strong>Erase device:</strong> tick it for the final install before shipping (it forgets the Wi-Fi, so
+   the display asks for the family's Wi-Fi in Miami). For testing at your home, leave it
+   unticked.</li>
+<li>Click <strong>Next</strong>, then <strong>Install</strong>. Wait about 1 minute. Do not unplug it while it works.</li>
+<li>When it says the installation is done, close the window.</li>
+</ol>
+<h2>5. Set up the Wi-Fi from your phone</h2>
+<p>About 20 seconds after it starts, the screen shows <strong>Wi-Fi setup</strong> (the screen takes about
+15 seconds to change; it flashes while it does, that is normal).</p>
+<ol>
+<li>On your phone, open Wi-Fi settings and join <strong>GroveWind-Setup</strong> (no password).</li>
+<li>A page opens by itself. If it does not, open a browser on the phone and go to <code>192.168.4.1</code>.</li>
+<li>Tap <strong>Configure WiFi</strong>, choose your Wi-Fi, type its password, tap <strong>Save</strong>.</li>
+<li>Within about 2 minutes the screen shows the <strong>GroveWind status</strong> page: every NOAA line
+   should say <strong>OK</strong>. Take a photo and send it to Erik.</li>
+<li>Three minutes later the weather appears by itself.</li>
+</ol>
+<p>If you wait more than 3 minutes without saving, the setup page closes and opens again. That is
+normal.</p>
+<h2>6. What it should look like</h2>
+<ul>
+<li><strong>Weather:</strong> a big wind speed in knots at the top right, a red arrow on the map, gusts,
+  air/water temperature and the glass, and a black line at the bottom: <em>Observed at Virginia
+  Key · 2:36 pm</em>. It updates about every 15 minutes during the day and stays still from
+  10 pm to 6 am (that is on purpose).</li>
+<li><strong>Red line at the bottom</strong> (<em>No connection</em> or <em>Last observed at …</em>): the internet or NOAA is
+  down. It fixes itself when they are back.</li>
+<li><strong>Status page any time:</strong> press the board's <strong>BOOT</strong> button once (not RESET). The status
+  page appears; it goes back to the weather after 3 minutes.</li>
+<li><strong>RESET button:</strong> restarts the board and redraws the screen.</li>
+</ul>
+<h2>If something is wrong, send Erik</h2>
+<ol>
+<li>A photo of the screen.</li>
+<li>The status page: press <strong>BOOT</strong>, wait 20 seconds, photograph it. (The <strong>Updates</strong> line in
+   red saying <em>off (no address set)</em> means Erik still has to set the update address: tell him.)</li>
+<li>The log: on the installer page, click <strong>Install GroveWind</strong>, pick the port, click
+   <strong>Logs &amp; Console</strong>, click <strong>Reset Device</strong>, wait 2 minutes, click <strong>Download Logs</strong>, and send
+   him the file from Downloads.</li>
+</ol>
+<p>Opening the log can make the board restart, and sometimes shows the status page by itself.
+Both are harmless.</p>
+<h2>Before you ship it</h2>
+<ol>
+<li>Do a final install with <strong>Erase device</strong> ticked (step 4). Do not set up Wi-Fi after that.</li>
+<li>The screen keeps its last picture with no power, so it will arrive showing whatever was on
+   it. When the family plugs it in, it shows <strong>Wi-Fi setup</strong>: they follow step 5 (the same
+   steps are printed on the screen).</li>
+</ol>
+<p><a class="install" href="../">Open the installer page</a></p>
+</main></body></html>
