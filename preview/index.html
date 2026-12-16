@@ -2,26 +2,55 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GroveWind screen previews</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-  :root { --bg: #fafaf7; --fg: #1d1d1b; --muted: #6b6b66; --card: #fff; --line: #e2e2dc; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #161615; --fg: #ededea; --muted: #a3a39d; --card: #222220; --line: #34342f; } }
-  body { margin: 0; padding: 24px 16px 48px; background: var(--bg); color: var(--fg);
-         font: 16px/1.45 -apple-system, system-ui, sans-serif; }
-  main { max-width: 1100px; margin: 0 auto; }
-  h1 { font-size: 24px; margin: 0 0 4px; }
-  .meta { color: var(--muted); margin: 0 0 24px; font-size: 14px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap: 20px; }
-  figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
-  img { width: 100%; height: auto; display: block; border-radius: 4px; image-rendering: pixelated; }
-  figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
-  figcaption b { color: var(--fg); margin-right: 4px; }
-  a { color: inherit; }
+:root {
+  --bg:#f5f7f9; --surface:#ffffff; --sunk:#ebeff3; --line:#d3dae2;
+  --fg:#17212b; --muted:#566473; --accent:#0b5c8a; --accent-soft:#dcebf4;
+  --display:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#10161c; --surface:#18212a; --sunk:#1f2a35; --line:#30404f;
+  --fg:#e4eaf0; --muted:#98a7b6; --accent:#6bb8e6; --accent-soft:#173447; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg:#10161c; --surface:#18212a; --sunk:#1f2a35; --line:#30404f;
+  --fg:#e4eaf0; --muted:#98a7b6; --accent:#6bb8e6; --accent-soft:#173447; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--body); }
+.top { border-bottom: 1px solid var(--line); }
+.top-in { max-width: 1240px; margin: 0 auto; padding: .6rem 16px; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.top a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+.top a:hover { color: var(--accent); }
+.top nav { display: flex; gap: 1rem; }
+main { max-width: 1240px; margin: 0 auto; padding: 1.5rem 16px 3rem; }
+.eyebrow { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: block; }
+h1 { font-family: var(--display); font-size: 2.1rem; line-height: 1.1; margin: .2rem 0 .4rem; }
+.meta { color: var(--muted); margin: 0 0 1.5rem; font-size: .92rem; max-width: 70ch; }
+.meta code { font-family: var(--mono); font-size: .85em; background: var(--sunk); padding: .05em .35em; border-radius: 4px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 1.1rem; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .75rem; }
+figure a { display: block; border-radius: 6px; overflow: hidden; }
+figure a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+img { width: 100%; height: auto; aspect-ratio: 5 / 3; display: block; image-rendering: pixelated; background: #f4f2ec; }
+figcaption { margin-top: .6rem; font-size: .9rem; color: var(--muted); }
+figcaption b { display: block; color: var(--fg); font-weight: 600; font-size: 1rem; }
+@media (max-width: 30rem) { h1 { font-size: 1.7rem; } }
 </style></head>
-<body><main>
-<h1>GroveWind screen previews</h1>
-<p class="meta">Drawn from test data by the same code the display runs. Updated automatically on every change.
-Built 2026-12-16 00:14 UTC from commit 9d0f1d3 &middot; Setup guide page: redesigned (section cards, tick-box steps with progress, pin chips, notes).
-Click a screen for full size. <a href="../">Home</a> &middot; <a href="../install/">Installer</a></p>
+<body>
+<div class="top"><div class="top-in">
+  <a href="../">&larr; GroveWind</a>
+  <nav><a href="../setup/">Setup guide</a><a href="../install/">Install</a></nav>
+</div></div>
+<main>
+<span class="eyebrow">GroveWind &middot; all screens</span>
+<h1>Screen previews</h1>
+<p class="meta">Every screen, drawn from test data by the same code the display runs. Click one for full size.
+Built 2026-12-16 00:31 UTC from commit <code>6d1cbbc</code> &middot; Site: front page is the screen at full size with a switcher; installer moves to /install/ and matches the guide&#x27;s look.</p>
 <div class="grid">
 <figure><a href="preview_real.png"><img src="preview_real.png" alt="Normal day" loading="lazy"></a><figcaption><b>Normal day</b> Drawn from real weather captured earlier (test/samples).</figcaption></figure>
 <figure><a href="preview_mockup.png"><img src="preview_mockup.png" alt="Normal day, mockup data" loading="lazy"></a><figcaption><b>Normal day, mockup data</b> The same values as the designer&#x27;s mockup.</figcaption></figure>
