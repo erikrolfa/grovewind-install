@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroveWind screen previews</title>
+<style>
+  :root { --bg: #fafaf7; --fg: #1d1d1b; --muted: #6b6b66; --card: #fff; --line: #e2e2dc; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #161615; --fg: #ededea; --muted: #a3a39d; --card: #222220; --line: #34342f; } }
+  body { margin: 0; padding: 24px 16px 48px; background: var(--bg); color: var(--fg);
+         font: 16px/1.45 -apple-system, system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .meta { color: var(--muted); margin: 0 0 24px; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap: 20px; }
+  figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+  img { width: 100%; height: auto; display: block; border-radius: 4px; image-rendering: pixelated; }
+  figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  figcaption b { color: var(--fg); margin-right: 4px; }
+  a { color: inherit; }
+</style></head>
+<body><main>
+<h1>GroveWind screen previews</h1>
+<p class="meta">Drawn from test data by the same code the display runs. Updated automatically on every change.
+Built 2026-12-16 00:07 UTC from commit eacc200 &middot; Screen previews: a GitHub Action draws them from test data on every push and publishes a gallery to the installer site&#x27;s /preview/; test Wi-Fi name is generic.
+Click a screen for full size. <a href="../">Installer page</a></p>
+<div class="grid">
+<figure><a href="preview_real.png"><img src="preview_real.png" alt="Normal day" loading="lazy"></a><figcaption><b>Normal day</b> Drawn from real weather captured earlier (test/samples).</figcaption></figure>
+<figure><a href="preview_mockup.png"><img src="preview_mockup.png" alt="Normal day, mockup data" loading="lazy"></a><figcaption><b>Normal day, mockup data</b> The same values as the designer&#x27;s mockup.</figcaption></figure>
+<figure><a href="compare_mockup.png"><img src="compare_mockup.png" alt="Mockup comparison" loading="lazy"></a><figcaption><b>Mockup comparison</b> The drawn screen beside the designer&#x27;s mockup.</figcaption></figure>
+<figure><a href="preview_extreme.png"><img src="preview_extreme.png" alt="Extreme weather" loading="lazy"></a><figcaption><b>Extreme weather</b> Very strong wind and gusts, to check nothing overflows.</figcaption></figure>
+<figure><a href="preview_long_forecast.png"><img src="preview_long_forecast.png" alt="Long forecast text" loading="lazy"></a><figcaption><b>Long forecast text</b> The longest forecast wording, to check wrapping.</figcaption></figure>
+<figure><a href="preview_stale.png"><img src="preview_stale.png" alt="Data a bit old" loading="lazy"></a><figcaption><b>Data a bit old</b> One source has not updated recently.</figcaption></figure>
+<figure><a href="preview_offline.png"><img src="preview_offline.png" alt="Offline" loading="lazy"></a><figcaption><b>Offline</b> No internet; shows the last saved weather.</figcaption></figure>
+<figure><a href="preview_offline_stale.png"><img src="preview_offline_stale.png" alt="Offline, old data" loading="lazy"></a><figcaption><b>Offline, old data</b> No internet and the saved weather is old.</figcaption></figure>
+<figure><a href="preview_offline_empty.png"><img src="preview_offline_empty.png" alt="Offline, nothing saved" loading="lazy"></a><figcaption><b>Offline, nothing saved</b> No internet and no weather saved yet.</figcaption></figure>
+<figure><a href="preview_setup.png"><img src="preview_setup.png" alt="Wi-Fi setup" loading="lazy"></a><figcaption><b>Wi-Fi setup</b> What shows when the display needs a Wi-Fi network.</figcaption></figure>
+<figure><a href="preview_status.png"><img src="preview_status.png" alt="Status screen" loading="lazy"></a><figcaption><b>Status screen</b> What the BOOT button shows.</figcaption></figure>
+<figure><a href="preview_arrows.png"><img src="preview_arrows.png" alt="Wind arrows" loading="lazy"></a><figcaption><b>Wind arrows</b> Every wind direction arrow.</figcaption></figure>
+<figure><a href="preview_symbols.png"><img src="preview_symbols.png" alt="Symbols" loading="lazy"></a><figcaption><b>Symbols</b> The weather symbols.</figcaption></figure>
+<figure><a href="preview_background.png"><img src="preview_background.png" alt="Background art" loading="lazy"></a><figcaption><b>Background art</b> The art on its own.</figcaption></figure>
+<figure><a href="preview_blank.png"><img src="preview_blank.png" alt="Blank" loading="lazy"></a><figcaption><b>Blank</b> An empty screen.</figcaption></figure>
+</div>
+</main></body></html>
