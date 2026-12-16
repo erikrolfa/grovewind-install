@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroveWind Installer</title>
+<!-- ESP Web Tools, pinned (released 2026-11-12). Install + "Logs & Console" in one dialog. -->
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<style>
+  :root { --ink: #1b2530; --muted: #5a6570; --line: #d8dde2; --accent: #1f5fa8; --warn: #b3261e; --bg: #ffffff; --card: #f5f7f9; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --ink: #e8edf2; --muted: #a9b4bf; --line: #33404c; --accent: #7fb2ee; --warn: #ff8a80; --bg: #12181e; --card: #1b232b; }
+  }
+  :root[data-theme="dark"] { --ink: #e8edf2; --muted: #a9b4bf; --line: #33404c; --accent: #7fb2ee; --warn: #ff8a80; --bg: #12181e; --card: #1b232b; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  ol { padding-left: 22px; }
+  li { margin: 0 0 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 20px 0; }
+  .install { text-align: center; padding: 24px 16px; }
+  .warn { color: var(--warn); }
+  code, .ver { font-family: ui-monospace, Menlo, monospace; font-size: 15px; }
+  esp-web-install-button button[slot="activate"] { font-size: 19px; padding: 12px 28px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+  h2 { font-size: 20px; margin: 28px 0 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>GroveWind installer</h1>
+  <p class="sub">Puts the GroveWind program on the board. Use Chrome on the Mac. Firmware <span class="ver" id="ver">…</span></p>
+
+  <div class="card install">
+    <esp-web-install-button manifest="manifest.json">
+      <button slot="activate">Install GroveWind</button>
+      <span slot="unsupported" class="warn">This browser cannot talk to the board. Open this page in Google Chrome on the Mac.</span>
+      <span slot="not-allowed" class="warn">This page must be opened from its https address (or localhost), not as a file.</span>
+    </esp-web-install-button>
+  </div>
+
+  <h2>Install</h2>
+  <ol>
+    <li>Plug the board into the Mac with the USB-C cable.</li>
+    <li>Click <b>Install GroveWind</b>. A list of ports opens. Pick the one named <b>USB Single Serial</b> (or one with <b>wchusbserial</b> in its name) and click <b>Connect</b>. No port in the list? See step 3 of the guide (the driver).</li>
+    <li>Click <b>Install GroveWind</b> again in the window that opens.</li>
+    <li><b>Before shipping, tick "Erase device".</b> It wipes the saved Wi-Fi, so the display asks for the family's Wi-Fi when it arrives in Miami. When it is only for testing at home, leave it unticked.</li>
+    <li>Click <b>Next</b>, then <b>Install</b>. Wait about 1 minute until it says the installation is done. Do not unplug the board while it works.</li>
+  </ol>
+
+  <h2>Send Erik the log</h2>
+  <ol>
+    <li>Click <b>Install GroveWind</b>, choose the same port, and click <b>Logs &amp; Console</b>.</li>
+    <li>Click <b>Reset Device</b>. The board restarts and lines of text scroll by.</li>
+    <li>Wait 2 minutes, then click <b>Download Logs</b>. A text file lands in Downloads.</li>
+    <li>Send that file to Erik with a photo of the screen.</li>
+  </ol>
+
+  <div class="card">
+    <b>Something wrong?</b> Close the window, unplug the board, plug it back in and start again. If it still fails, send Erik a screenshot of this page and the log.
+  </div>
+</main>
+<script>
+  fetch("manifest.json").then(r => r.json()).then(m => {
+    document.getElementById("ver").textContent = m.version;
+  }).catch(() => { document.getElementById("ver").textContent = "(manifest did not load)"; });
+</script>
+</body>
+</html>
